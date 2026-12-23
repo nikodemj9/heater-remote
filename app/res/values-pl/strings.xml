@@ -17,9 +17,9 @@
     <string name="failed">Nie udało się. Spróbuj jeszcze raz.</string>
 
     <string name="search_title">Szukam grzejnika</string>
-    <string name="search_text">1. Włóż wtyczkę grzejnika do gniazdka w ścianie.\n\n2. Poczekaj około minuty.</string>
+    <string name="search_text">1. Włóż wtyczkę grzejnika do gniazdka w ścianie.\n\n2. Jeśli grzejnik jest wyłączony, naciśnij raz jego włącznik.\n\n3. Poczekaj około minuty.</string>
     <string name="long_title">Grzejnik nie odpowiada</string>
-    <string name="long_text">1. Wyjmij wtyczkę grzejnika z gniazdka.\n\n2. Policz do dziesięciu.\n\n3. Włóż wtyczkę z powrotem i poczekaj około minuty.</string>
+    <string name="long_text">1. Wyjmij wtyczkę grzejnika z gniazdka.\n\n2. Policz do dziesięciu.\n\n3. Włóż wtyczkę z powrotem.\n\n4. Naciśnij raz włącznik na grzejniku i poczekaj około minuty.</string>
     <string name="wifi_title">Wi-Fi w telefonie jest wyłączone</string>
     <string name="wifi_text">Telefon łączy się z grzejnikiem przez Wi-Fi. Internet nie jest potrzebny.</string>
     <string name="wifi_button">Włącz Wi-Fi</string>
@@ -33,7 +33,7 @@
     <string name="setup_text">Grzejnik trzeba raz połączyć z tym telefonem. Robi się to tylko jeden raz.</string>
     <string name="setup_button">Zacznij konfigurację</string>
 
-    <string name="s_intro">Zrób to raz, w domu, z dostępem do internetu:\n\n1. Utwórz sieć Wi-Fi 2,4 GHz o dokładnie takiej nazwie i haśle jak poniżej, na przykład jako sieć dla gości w routerze (WPA2).\n\n2. Połącz telefon z tą siecią i sparuj grzejnik w aplikacji Philips Air+.\n\n3. Naciśnij tutaj Zapisz, a potem wyłącz tę sieć.\n\nOd tej pory ten telefon sam tworzy sieć, a grzejnik się z nią łączy.</string>
+    <string name="s_intro">Zrób to raz, w domu, z dostępem do internetu:\n\n1. Utwórz sieć Wi-Fi 2,4 GHz o dokładnie takiej nazwie i haśle jak poniżej, na przykład jako sieć dla gości w routerze (WPA2).\n\n2. Włóż wtyczkę grzejnika do gniazdka i włącz go włącznikiem. Jeśli lampka Wi-Fi nie miga na pomarańczowo, przytrzymaj włącznik przez 3 sekundy, aż usłyszysz sygnał. Połącz telefon z tą siecią i sparuj grzejnik w aplikacji Philips Air+.\n\n3. Naciśnij tutaj Zapisz, a potem wyłącz tę sieć.\n\nOd tej pory ten telefon sam tworzy sieć, a grzejnik się z nią łączy.</string>
     <string name="s_name">Nazwa sieci</string>
     <string name="s_password">Hasło</string>
     <string name="s_own">Aplikacja sama tworzy sieć (zalecane)</string>

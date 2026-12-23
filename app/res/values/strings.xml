@@ -17,9 +17,9 @@
     <string name="failed">That did not work. Please try again.</string>
 
     <string name="search_title">Looking for the heater</string>
-    <string name="search_text">1. Plug the heater into the wall socket.\n\n2. Wait about a minute.</string>
+    <string name="search_text">1. Plug the heater into the wall socket.\n\n2. If the heater is off, press its on/off button once.\n\n3. Wait about a minute.</string>
     <string name="long_title">The heater is not answering</string>
-    <string name="long_text">1. Pull the heater\'s plug out of the socket.\n\n2. Count to ten.\n\n3. Plug it back in and wait about a minute.</string>
+    <string name="long_text">1. Pull the heater\'s plug out of the socket.\n\n2. Count to ten.\n\n3. Plug it back in.\n\n4. Press the on/off button on the heater once and wait about a minute.</string>
     <string name="wifi_title">Wi-Fi is off on this phone</string>
     <string name="wifi_text">The phone uses Wi-Fi to talk to the heater. Internet is not needed.</string>
     <string name="wifi_button">Turn on Wi-Fi</string>
@@ -33,7 +33,7 @@
     <string name="setup_text">The heater must first be introduced to this phone. This is done only once.</string>
     <string name="setup_button">Start setup</string>
 
-    <string name="s_intro">Do this once, at home, with internet:\n\n1. Create a 2.4 GHz Wi-Fi network with exactly the name and password below, for example as a guest network on the router (WPA2).\n\n2. Connect a phone to that network and pair the heater in the Philips Air+ app.\n\n3. Press Save here, then turn that network off.\n\nFrom then on this phone creates the network itself and the heater joins it.</string>
+    <string name="s_intro">Do this once, at home, with internet:\n\n1. Create a 2.4 GHz Wi-Fi network with exactly the name and password below, for example as a guest network on the router (WPA2).\n\n2. Plug in the heater and switch it on with its on/off button. If its Wi-Fi light does not blink orange, hold that button for 3 seconds until it beeps. Connect a phone to that network and pair the heater in the Philips Air+ app.\n\n3. Press Save here, then turn that network off.\n\nFrom then on this phone creates the network itself and the heater joins it.</string>
     <string name="s_name">Network name</string>
     <string name="s_password">Password</string>
     <string name="s_own">This app creates the network (recommended)</string>
