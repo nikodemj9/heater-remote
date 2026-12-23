@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Heater Remote</string>
+    <string name="room">Room temperature</string>
+    <string name="target">Keep the room at</string>
+    <string name="lower">Cooler</string>
+    <string name="raise">Warmer</string>
+    <string name="turn_on">Turn on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="settings">Setup</string>
+
+    <string name="is_off">The heater is off</string>
+    <string name="is_heating">Heating now</string>
+    <string name="is_warm">Warm enough. It will heat again when the room cools down.</string>
+    <string name="is_manual">Switched on with the button on the heater. Press − or + to keep a set temperature.</string>
+    <string name="sending">Sending to the heater…</string>
+    <string name="failed">That did not work. Please try again.</string>
+
+    <string name="search_title">Looking for the heater</string>
+    <string name="search_text">1. Plug the heater into the wall socket.\n\n2. Wait about a minute.</string>
+    <string name="long_title">The heater is not answering</string>
+    <string name="long_text">1. Pull the heater\'s plug out of the socket.\n\n2. Count to ten.\n\n3. Plug it back in and wait about a minute.</string>
+    <string name="wifi_title">Wi-Fi is off on this phone</string>
+    <string name="wifi_text">The phone uses Wi-Fi to talk to the heater. Internet is not needed.</string>
+    <string name="wifi_button">Turn on Wi-Fi</string>
+    <string name="permission_title">The app needs your permission</string>
+    <string name="permission_text">Press the button below, then choose Allow. The app uses this only to connect to the heater.</string>
+    <string name="permission_button">Continue</string>
+    <string name="hotspot_title">Turn on the hotspot</string>
+    <string name="hotspot_text">1. Press the button below.\n\n2. Turn on the Wi-Fi hotspot.\n\n3. Come back to this app.</string>
+    <string name="hotspot_button">Open hotspot settings</string>
+    <string name="setup_title">Set up once at home</string>
+    <string name="setup_text">The heater must first be introduced to this phone. This is done only once.</string>
+    <string name="setup_button">Start setup</string>
+
+    <string name="s_intro">Do this once, at home, with internet:\n\n1. Create a 2.4 GHz Wi-Fi network with exactly the name and password below, for example as a guest network on the router (WPA2).\n\n2. Connect a phone to that network and pair the heater in the Philips Air+ app.\n\n3. Press Save here, then turn that network off.\n\nFrom then on this phone creates the network itself and the heater joins it.</string>
+    <string name="s_name">Network name</string>
+    <string name="s_password">Password</string>
+    <string name="s_own">This app creates the network (recommended)</string>
+    <string name="s_own_note">When off, turn on the phone\'s hotspot yourself. Give it the same name and password, WPA2 and 2.4 GHz.</string>
+    <string name="s_unsupported">This phone cannot create the network from an app. Use the phone\'s hotspot with the same name and password, WPA2 and 2.4 GHz.</string>
+    <string name="s_address">Heater address (only if it is not found by itself)</string>
+    <string name="s_save">Save</string>
+    <string name="s_bad_name">The name must start with DIRECT- and two letters or digits, for example DIRECT-GR-Heater, and have at most 32 characters.</string>
+    <string name="s_bad_password">The password must have 8 to 63 letters or digits.</string>
+    <string name="s_bad_address">The address must look like 192.168.1.20.</string>
+    <string name="s_diagnostics">Connection details</string>
+    <string name="s_copy">Copy details</string>
+</resources>

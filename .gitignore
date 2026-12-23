@@ -1,0 +1,6 @@
+# The signing key must never be committed
+*.keystore
+*.keystore.password
+app/build/
+__pycache__/
+*.idsig

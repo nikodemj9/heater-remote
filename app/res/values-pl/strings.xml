@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grzejnik</string>
+    <string name="room">Temperatura w pokoju</string>
+    <string name="target">Ma być</string>
+    <string name="lower">Chłodniej</string>
+    <string name="raise">Cieplej</string>
+    <string name="turn_on">Włącz</string>
+    <string name="turn_off">Wyłącz</string>
+    <string name="settings">Konfiguracja</string>
+
+    <string name="is_off">Grzejnik jest wyłączony</string>
+    <string name="is_heating">Teraz grzeje</string>
+    <string name="is_warm">Jest wystarczająco ciepło. Zacznie grzać, gdy się ochłodzi.</string>
+    <string name="is_manual">Włączony przyciskiem na grzejniku. Naciśnij − lub +, żeby utrzymywał wybraną temperaturę.</string>
+    <string name="sending">Wysyłam do grzejnika…</string>
+    <string name="failed">Nie udało się. Spróbuj jeszcze raz.</string>
+
+    <string name="search_title">Szukam grzejnika</string>
+    <string name="search_text">1. Włóż wtyczkę grzejnika do gniazdka w ścianie.\n\n2. Poczekaj około minuty.</string>
+    <string name="long_title">Grzejnik nie odpowiada</string>
+    <string name="long_text">1. Wyjmij wtyczkę grzejnika z gniazdka.\n\n2. Policz do dziesięciu.\n\n3. Włóż wtyczkę z powrotem i poczekaj około minuty.</string>
+    <string name="wifi_title">Wi-Fi w telefonie jest wyłączone</string>
+    <string name="wifi_text">Telefon łączy się z grzejnikiem przez Wi-Fi. Internet nie jest potrzebny.</string>
+    <string name="wifi_button">Włącz Wi-Fi</string>
+    <string name="permission_title">Potrzebna jest zgoda</string>
+    <string name="permission_text">Naciśnij przycisk poniżej, a potem wybierz Zezwól. Aplikacja używa tej zgody tylko do połączenia z grzejnikiem.</string>
+    <string name="permission_button">Dalej</string>
+    <string name="hotspot_title">Włącz hotspot</string>
+    <string name="hotspot_text">1. Naciśnij przycisk poniżej.\n\n2. Włącz hotspot Wi-Fi.\n\n3. Wróć do tej aplikacji.</string>
+    <string name="hotspot_button">Otwórz ustawienia hotspotu</string>
+    <string name="setup_title">Najpierw konfiguracja w domu</string>
+    <string name="setup_text">Grzejnik trzeba raz połączyć z tym telefonem. Robi się to tylko jeden raz.</string>
+    <string name="setup_button">Zacznij konfigurację</string>
+
+    <string name="s_intro">Zrób to raz, w domu, z dostępem do internetu:\n\n1. Utwórz sieć Wi-Fi 2,4 GHz o dokładnie takiej nazwie i haśle jak poniżej, na przykład jako sieć dla gości w routerze (WPA2).\n\n2. Połącz telefon z tą siecią i sparuj grzejnik w aplikacji Philips Air+.\n\n3. Naciśnij tutaj Zapisz, a potem wyłącz tę sieć.\n\nOd tej pory ten telefon sam tworzy sieć, a grzejnik się z nią łączy.</string>
+    <string name="s_name">Nazwa sieci</string>
+    <string name="s_password">Hasło</string>
+    <string name="s_own">Aplikacja sama tworzy sieć (zalecane)</string>
+    <string name="s_own_note">Gdy wyłączone, trzeba samemu włączać hotspot w telefonie. Ustaw w nim tę samą nazwę i hasło, WPA2 oraz 2,4 GHz.</string>
+    <string name="s_unsupported">Na tym telefonie aplikacja nie może sama utworzyć sieci. Użyj hotspotu z tą samą nazwą i hasłem, WPA2 oraz 2,4 GHz.</string>
+    <string name="s_address">Adres grzejnika (tylko gdy sam się nie znajduje)</string>
+    <string name="s_save">Zapisz</string>
+    <string name="s_bad_name">Nazwa musi zaczynać się od DIRECT- i dwóch liter lub cyfr, na przykład DIRECT-GR-Heater, i mieć najwyżej 32 znaki.</string>
+    <string name="s_bad_password">Hasło musi mieć od 8 do 63 liter lub cyfr.</string>
+    <string name="s_bad_address">Adres musi wyglądać tak: 192.168.1.20.</string>
+    <string name="s_diagnostics">Szczegóły połączenia</string>
+    <string name="s_copy">Kopiuj szczegóły</string>
+</resources>

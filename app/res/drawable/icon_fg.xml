@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A thermometer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineJoin="round"
+        android:pathData="M47,59 L47,34 A7,7 0 0 1 61,34 L61,59 A12.5,12.5 0 1 1 47,59 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,62 m-7,7 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:pathData="M54,66 L54,44" />
+</vector>
