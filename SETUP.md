@@ -26,16 +26,21 @@ This network is needed only now.
 
 ## 3. Introduce the heater to it
 
-Connect a phone to that network and pair the heater in the Philips **Air+** app. The
-heater's WiFi light should end up steady white. If the heater is already paired with your
-home WiFi, set it up again as a new device so that it learns this network.
+Plug the heater in and **press its on/off button** to switch it on. The first time, its
+WiFi light blinks orange. If it does not, for example because the heater was already paired
+with your home WiFi, **hold the on/off button for 3 seconds** until it beeps and the light
+blinks orange. These steps are from the
+[Philips manual](https://dam.versuni.com/m/3f6d71ab767e60ef/original/CC_2024_-CX3120_UM_EU.pdf).
+
+Then connect a phone to the temporary network and pair the heater in the Philips **Air+**
+app. The heater's WiFi light should end up steady white.
 
 ## 4. Switch to the app's own network
 
 1. Press **Save** (Zapisz) in Heater Remote.
 2. Turn the temporary network off.
 3. Open Heater Remote and allow the permission it asks for.
-4. Unplug the heater, plug it back in and wait one to two minutes.
+4. Unplug the heater, plug it back in, press its on/off button and wait one to two minutes.
 
 The room temperature should appear. **This is the test that matters**: it shows that your
 heater joins the phone's network and that its firmware allows local control.
