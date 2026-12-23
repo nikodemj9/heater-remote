@@ -40,6 +40,10 @@ final class Heater implements Runnable {
     private static final String POWER = "D03102", MODE_A = "D0310A", MODE_B = "D0310C";
     private static final String TARGET = "D0310E", ROOM = "D03224", HEATING = "D0313F";
     private static final String MODEL = "D01S05", FIRMWARE = "D01S12";
+    /** Off timer (0 none, 2 one hour, then one more hour per step) and the minutes it has left. */
+    private static final String TIMER = "D03110", TIMER_LEFT = "D03211";
+    /** The heating modes, as the heater numbers them. */
+    static final int AUTO = 0, HIGH = 65, LOW = 66, MEDIUM = 67, FAN = -127;
     /** Does nothing on the heater except make it send its status. */
     private static final String TICKLE = "D03182";
 
@@ -52,6 +56,8 @@ final class Heater implements Runnable {
     /** What the screen needs to know. */
     static final class State {
         boolean connected, on, auto, heating;
+        /** One of the mode constants, the timer setting and its minutes left; null when unknown. */
+        Integer mode, timer, timerLeft;
         /** Room temperature in tenths of a degree, or null when unknown. */
         Integer room;
         Integer target;
@@ -118,6 +124,20 @@ final class Heater implements Runnable {
         submit(values);
     }
 
+    /** Turns the heater on in one of the modes, with a new wanted temperature if one is given. */
+    void setMode(int mode, Integer target) {
+        Map<String, Integer> values = new HashMap<>();
+        values.put(POWER, 1);
+        values.put(MODE_A, mode == FAN ? 1 : 3);
+        values.put(MODE_B, mode);
+        if (target != null) values.put(TARGET, target);
+        submit(values);
+    }
+
+    void setTimer(int setting) {
+        submit(new HashMap<>(Collections.singletonMap(TIMER, setting)));
+    }
+
     void turnOff() {
         submit(new HashMap<>(Collections.singletonMap(POWER, 0)));
     }
@@ -132,6 +152,7 @@ final class Heater implements Runnable {
             if (values.containsKey(POWER) && values.get(POWER) == 0) {
                 pending.remove(MODE_A);
                 pending.remove(MODE_B);
+                pending.remove(TIMER);
             }
             pending.putAll(values);
         }
@@ -237,13 +258,20 @@ final class Heater implements Runnable {
         publish();
     }
 
-    /** The heater is known to take the mode and the temperature as separate commands. */
+    /**
+     * The heater is known to take the mode and the temperature as separate commands. Auto
+     * goes before its temperature; other modes after it, so that they are what stays. The
+     * timer comes last, when the heater is on.
+     */
     private boolean writeInOrder(Map<String, Integer> values)
             throws Offline, IOException, GeneralSecurityException {
         Map<String, Integer> mode = new HashMap<>(values);
-        Integer target = mode.remove(TARGET);
-        return (mode.isEmpty() || write(mode, 3))
-                && (target == null || write(Collections.singletonMap(TARGET, target), 3));
+        Integer target = mode.remove(TARGET), timer = mode.remove(TIMER);
+        boolean targetFirst = target != null && mode.containsKey(MODE_B) && mode.get(MODE_B) != AUTO;
+        if (targetFirst && !write(Collections.singletonMap(TARGET, target), 3)) return false;
+        if (!mode.isEmpty() && !write(mode, 3)) return false;
+        if (!targetFirst && target != null && !write(Collections.singletonMap(TARGET, target), 3)) return false;
+        return timer == null || write(Collections.singletonMap(TIMER, timer), 3);
     }
 
     private boolean matches(Map<String, Integer> values) {
@@ -407,7 +435,10 @@ final class Heater implements Runnable {
         State s = new State();
         s.connected = connected;
         s.on = status.optInt(POWER) == 1;
-        s.auto = status.optInt(MODE_B, 1) == 0;
+        s.auto = status.optInt(MODE_B, 1) == AUTO;
+        s.mode = status.has(MODE_B) ? (Integer) status.optInt(MODE_B) : null;
+        s.timer = status.has(TIMER) ? (Integer) status.optInt(TIMER) : null;
+        s.timerLeft = status.has(TIMER_LEFT) ? (Integer) status.optInt(TIMER_LEFT) : null;
         int heat = status.optInt(HEATING);
         s.heating = s.on && heat >= 65 && heat <= 67;
         s.room = status.has(ROOM) ? (Integer) status.optInt(ROOM) : null;
