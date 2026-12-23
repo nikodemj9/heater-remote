@@ -507,6 +507,8 @@ public final class MainActivity extends Activity {
             String name = value == 0 ? getString(R.string.timer_none) : getString(R.string.timer_hours, value);
             timers[i] = choice(hours, name, () -> selectTimer(value));
         }
+        // "Never" is a whole word, so it gets more room than the hours.
+        ((LinearLayout.LayoutParams) timers[0].getLayoutParams()).weight = 1.6f;
         timerLeft = ui.text("", 20, ui.ink);
         ui.add(offCard, timerLeft, 10);
         ui.add(page, main, 0);
