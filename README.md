@@ -3,11 +3,18 @@
 A simple Android app that controls a Philips CX3120/01 heater without internet: room
 temperature, wanted temperature, on and off.
 
+| Heating | Off | One-time setup | On a Polish phone |
+| --- | --- | --- | --- |
+| <img src="screenshots/main-heating-en.png" width="200" alt="Heating"> | <img src="screenshots/main-off-en.png" width="200" alt="Off"> | <img src="screenshots/setup-en.png" width="200" alt="One-time setup"> | <img src="screenshots/main-heating-pl.png" width="200" alt="On a Polish phone"> |
+
+Taken on an emulator with the simulated heater.
+
 | Path | What it is |
 | --- | --- |
 | `app/` | Android app source (plain Java, no libraries) and its build script |
 | `HeaterRemote.apk` | The built and signed app, version 1.0 |
 | `SETUP.md` | One-time setup at home |
+| `screenshots/` | The pictures above |
 | `heater.py` | Earlier controller for a computer or Termux; `--check` tests a heater |
 | `tests/simulator.py` | A simulated heater |
 
