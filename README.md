@@ -1,7 +1,7 @@
 # Heater Remote
 
 A simple Android app that controls a Philips CX3120/01 heater without internet: room
-temperature, wanted temperature, on and off.
+temperature, wanted temperature, on and off, heating mode and off timer.
 
 | Heating | Off | One-time setup | On a Polish phone |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Taken on an emulator with the simulated heater.
 | Path | What it is |
 | --- | --- |
 | `app/` | Android app source (plain Java, no libraries) and its build script |
-| `HeaterRemote.apk` | The built and signed app, version 1.0 |
+| `HeaterRemote.apk` | The built and signed app, version 1.1 |
 | `SETUP.md` | One-time setup at home |
 | `screenshots/` | The pictures above |
 | `heater.py` | Earlier controller for a computer or Termux; `--check` tests a heater |
@@ -30,7 +30,9 @@ Taken on an emulator with the simulated heater.
 - Texts are in `app/res/values` (English) and `app/res/values-pl` (Polish). The app follows the
   phone's language; on a Polish phone it is called Grzejnik.
 
-Heater fields: `D03102` power, `D0310A`/`D0310C` mode (3/0 is Auto), `D0310E` target in °C,
+Heater fields: `D03102` power, `D0310A`/`D0310C` mode (3/0 is Auto, 3/66 low, 3/67 medium, 3/65 high,
+1/-127 fan only), `D0310E` target in °C, `D03110` off timer (0 none, 2 is one hour, then one more
+hour per step), `D03211` minutes left on it,
 `D03224` room temperature in tenths of a degree, `D0313F` heating state (65 to 67 is heating),
 `D03182` a harmless field written to make the heater send its status.
 

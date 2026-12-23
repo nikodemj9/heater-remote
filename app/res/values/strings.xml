@@ -12,7 +12,20 @@
     <string name="is_off">The heater is off</string>
     <string name="is_heating">Heating now</string>
     <string name="is_warm">Warm enough. It will heat again when the room cools down.</string>
-    <string name="is_manual">Switched on with the button on the heater. Press − or + to keep a set temperature.</string>
+    <string name="is_idle">Not heating right now</string>
+    <string name="is_fan">Fan only, no heat</string>
+    <string name="target_note">Used in Auto. Press − or + to go back to Auto.</string>
+    <string name="mode">Mode</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_fan">Fan only</string>
+    <string name="mode_low">Low</string>
+    <string name="mode_medium">Medium</string>
+    <string name="mode_high">High</string>
+    <string name="timer">Turn off after</string>
+    <string name="timer_none">Never</string>
+    <string name="timer_hours">%d h</string>
+    <string name="timer_left_hours">Turns off in %1$d h %2$d min</string>
+    <string name="timer_left_minutes">Turns off in %d min</string>
     <string name="sending">Sending to the heater…</string>
     <string name="failed">That did not work. Please try again.</string>
 

@@ -22,11 +22,16 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import java.util.Locale;
 
-/** The only screen used day to day: room temperature, wanted temperature, on and off. */
+/** The only screen used day to day: room and wanted temperature, on and off, mode, off timer. */
 public final class MainActivity extends Activity {
     static final int PORT = 5683;
     /** Comfortable room range. The heater itself would accept 1 to 37. */
     private static final int MIN = 10, MAX = 28, DEFAULT_TARGET = 21;
+    private static final int[] MODES = {Heater.AUTO, Heater.FAN, Heater.LOW, Heater.MEDIUM, Heater.HIGH};
+    private static final int[] MODE_NAMES = {
+            R.string.mode_auto, R.string.mode_fan, R.string.mode_low, R.string.mode_medium, R.string.mode_high};
+    /** Hours offered by the off timer; 0 is no timer. */
+    private static final int[] HOURS = {0, 1, 2, 4, 8};
     private static final long SEND_DELAY = 900, SEND_LIMIT = 20_000;
     private static final long LONG_SEARCH = 150_000, BACKGROUND_LIMIT = 10 * 60_000;
 
@@ -46,10 +51,14 @@ public final class MainActivity extends Activity {
     private boolean visible, searched, permissionAsked, askedByButton, failed;
     private long searchingSince, askedAt;
     private int session;
-    private Integer wantedTarget;
+    private Integer wantedTarget, wantedMode, wantedTimer;
     private Boolean wantedOn;
+    /** A changed temperature that is still waiting for the next press of − or +. */
+    private boolean targetUnsent;
 
-    private View controls, guide;
+    private View controls, guide, timerCard;
+    private final Button[] modes = new Button[MODES.length], timers = new Button[HOURS.length];
+    private TextView targetNote, timerLeft;
     private TextView room, target, activity, guideTitle, guideText;
     private ProgressBar progress;
     private Button lower, raise, power, guideButton;
@@ -101,8 +110,7 @@ public final class MainActivity extends Activity {
         heaterConfig = prefs.connection();
         state = new Heater.State();
         searched = false;
-        wantedOn = null;
-        wantedTarget = null;
+        forgetWanted();
         searchingSince = SystemClock.elapsedRealtime();
         Heater.Listener listener = new Heater.Listener() {
             private void post(Runnable action) {
@@ -185,6 +193,8 @@ public final class MainActivity extends Activity {
     private void step(int change) {
         Integer now = shownTarget();
         wantedTarget = Math.max(MIN, Math.min(MAX, (now == null ? DEFAULT_TARGET : now) + change));
+        if (shownOn()) wantedMode = Heater.AUTO;
+        targetUnsent = true;
         failed = false;
         handler.removeCallbacks(sendTarget);
         handler.postDelayed(sendTarget, SEND_DELAY);
@@ -194,29 +204,66 @@ public final class MainActivity extends Activity {
 
     private void sendTarget() {
         if (heater == null || wantedTarget == null) return;
-        boolean on = wantedOn != null ? wantedOn : state.on;
-        if (on) {
-            heater.turnOn(wantedTarget);  // also leaves the constant modes set on the heater itself
+        targetUnsent = false;
+        if (shownOn()) {
+            heater.turnOn(wantedTarget);  // also leaves the constant modes
         } else {
             heater.setTarget(wantedTarget);
         }
     }
 
+    /** A temperature not sent yet, to go along with a command that would overtake it. */
+    private Integer takeUnsentTarget() {
+        handler.removeCallbacks(sendTarget);
+        Integer unsent = targetUnsent ? wantedTarget : null;
+        targetUnsent = false;
+        return unsent;
+    }
+
     private void togglePower() {
         if (heater == null) return;
-        wantedOn = !(wantedOn != null ? wantedOn : state.on);
+        boolean on = !shownOn();
+        Integer unsent = takeUnsentTarget();
+        wantedOn = on;
         failed = false;
-        handler.removeCallbacks(sendTarget);
-        if (wantedOn) {
+        if (on) {
             Integer now = shownTarget();
             wantedTarget = Math.max(MIN, Math.min(MAX, now == null ? DEFAULT_TARGET : now));
+            wantedMode = Heater.AUTO;
             heater.turnOn(wantedTarget);
         } else {
-            wantedTarget = null;
+            wantedTarget = unsent;
+            wantedMode = wantedTimer = null;
+            if (unsent != null) heater.setTarget(unsent);
             heater.turnOff();
         }
         startTimeout();
         render();
+    }
+
+    private void selectMode(int mode) {
+        if (heater == null) return;
+        Integer unsent = takeUnsentTarget();
+        wantedOn = true;
+        wantedMode = mode;
+        failed = false;
+        heater.setMode(mode, unsent);
+        startTimeout();
+        render();
+    }
+
+    private void selectTimer(int hours) {
+        if (heater == null) return;
+        wantedTimer = timerSetting(hours);
+        failed = false;
+        heater.setTimer(wantedTimer);
+        startTimeout();
+        render();
+    }
+
+    /** The heater counts 1 as half an hour, 2 as one hour, 3 as two hours and so on. */
+    private static int timerSetting(int hours) {
+        return hours == 0 ? 0 : hours + 1;
     }
 
     private void startTimeout() {
@@ -224,14 +271,27 @@ public final class MainActivity extends Activity {
         handler.postDelayed(sendTimeout, SEND_LIMIT);
     }
 
+    private boolean waiting() {
+        return wantedOn != null || wantedTarget != null || wantedMode != null || wantedTimer != null;
+    }
+
+    private void forgetWanted() {
+        wantedOn = null;
+        wantedTarget = wantedMode = wantedTimer = null;
+        targetUnsent = false;
+    }
+
     private void commandFailed() {
-        if (wantedOn == null && wantedTarget == null) return;
+        if (!waiting()) return;
         handler.removeCallbacks(sendTimeout);
         handler.removeCallbacks(sendTarget);
-        wantedOn = null;
-        wantedTarget = null;
+        forgetWanted();
         failed = true;
         render();
+    }
+
+    private boolean shownOn() {
+        return wantedOn != null ? wantedOn : state.on;
     }
 
     private Integer shownTarget() {
@@ -244,13 +304,15 @@ public final class MainActivity extends Activity {
         if (s.connected && !state.connected) prefs.connectedTo(s.host);
         if (!s.connected && state.connected) searchingSince = SystemClock.elapsedRealtime();
         state = s;
-        if (wantedOn != null && wantedOn == s.on && (!s.on || s.auto)) wantedOn = null;
-        if (wantedTarget != null && wantedTarget.equals(s.target) && wantedOn == null
-                && (!s.on || s.auto)) {
+        if (wantedMode != null && s.on && wantedMode.equals(s.mode)) wantedMode = null;
+        if (wantedOn != null && wantedOn == s.on && wantedMode == null) wantedOn = null;
+        if (wantedTarget != null && wantedTarget.equals(s.target) && wantedOn == null && wantedMode == null) {
             wantedTarget = null;
+            targetUnsent = false;
             handler.removeCallbacks(sendTarget);
         }
-        if (wantedOn == null && wantedTarget == null) handler.removeCallbacks(sendTimeout);
+        if (wantedTimer != null && wantedTimer.equals(s.timer)) wantedTimer = null;
+        if (!waiting()) handler.removeCallbacks(sendTimeout);
         render();
     }
 
@@ -280,19 +342,45 @@ public final class MainActivity extends Activity {
         lower.setAlpha(lower.isEnabled() ? 1f : .35f);
         raise.setAlpha(raise.isEnabled() ? 1f : .35f);
 
-        boolean on = wantedOn != null ? wantedOn : state.on;
+        boolean on = shownOn();
         String label = getString(on ? R.string.turn_off : R.string.turn_on);
         if (!label.contentEquals(power.getText())) {
             power.setText(label);
             ui.fill(power, !on);
         }
-        int message = wantedOn != null || wantedTarget != null ? R.string.sending
+
+        Integer mode = !on ? null : wantedMode != null ? wantedMode : state.mode;
+        for (int i = 0; i < MODES.length; i++) choose(modes[i], mode != null && mode == MODES[i]);
+        targetNote.setVisibility(mode != null && mode != Heater.AUTO ? View.VISIBLE : View.GONE);
+
+        timerCard.setVisibility(on ? View.VISIBLE : View.GONE);
+        Integer timer = wantedTimer != null ? wantedTimer : state.timer;
+        for (int i = 0; i < HOURS.length; i++) {
+            choose(timers[i], timer != null && timer == timerSetting(HOURS[i]));
+        }
+        Integer left = wantedTimer == null && state.timer != null && state.timer != 0 ? state.timerLeft : null;
+        timerLeft.setVisibility(left != null && left > 0 ? View.VISIBLE : View.GONE);
+        if (left != null && left > 0) {
+            String value = left < 60 ? getString(R.string.timer_left_minutes, left)
+                    : getString(R.string.timer_left_hours, left / 60, left % 60);
+            if (!value.contentEquals(timerLeft.getText())) timerLeft.setText(value);
+        }
+
+        int message = waiting() ? R.string.sending
                 : failed ? R.string.failed
                 : !state.on ? R.string.is_off
-                : !state.auto ? R.string.is_manual
-                : state.heating ? R.string.is_heating : R.string.is_warm;
+                : state.mode != null && state.mode == Heater.FAN ? R.string.is_fan
+                : state.heating ? R.string.is_heating
+                : state.auto ? R.string.is_warm : R.string.is_idle;
         setText(activity, message);
         activity.setTextColor(message == R.string.is_heating || message == R.string.failed ? ui.hot : ui.ink);
+    }
+
+    /** Fills the chosen button of a group; screen readers announce it as selected. */
+    private void choose(Button button, boolean chosen) {
+        if (button.isSelected() == chosen) return;
+        button.setSelected(chosen);
+        ui.fill(button, chosen);
     }
 
     private void renderGuide() {
@@ -332,7 +420,7 @@ public final class MainActivity extends Activity {
     }
 
     private void updateDiagnostics() {
-        diagnostics = "App 1.0, Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL
+        diagnostics = "App 1.1, Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL
                 + "\nHeater: " + (state.connected ? "connected" : "not connected") + " " + state.host
                 + "\nModel: " + state.model + ", firmware " + state.firmware
                 + "\nOwn network: " + (usesOwnNetwork() ? network.detail() : "not used")
@@ -391,6 +479,8 @@ public final class MainActivity extends Activity {
         row.addView(target, new LinearLayout.LayoutParams(0, -2, 1));
         row.addView(raise, new LinearLayout.LayoutParams(ui.dp(88), ui.dp(88)));
         ui.add(targetCard, row, 10);
+        targetNote = ui.text(getString(R.string.target_note), 17, ui.dim);
+        ui.add(targetCard, targetNote, 8);
 
         power = ui.button("", 28, true);
         power.setMinHeight(ui.dp(92));
@@ -399,6 +489,28 @@ public final class MainActivity extends Activity {
             togglePower();
         });
         ui.add(main, power, 16);
+
+        LinearLayout modeCard = ui.card(main);
+        modeCard.addView(ui.text(getString(R.string.mode), 20, ui.dim));
+        LinearLayout first = choiceRow(modeCard), second = choiceRow(modeCard);
+        for (int i = 0; i < MODES.length; i++) {
+            int mode = MODES[i];
+            modes[i] = choice(i < 2 ? first : second, getString(MODE_NAMES[i]), () -> selectMode(mode));
+        }
+
+        LinearLayout offCard = ui.card(main);
+        timerCard = offCard;
+        offCard.addView(ui.text(getString(R.string.timer), 20, ui.dim));
+        LinearLayout hours = choiceRow(offCard);
+        for (int i = 0; i < HOURS.length; i++) {
+            int value = HOURS[i];
+            String name = value == 0 ? getString(R.string.timer_none) : getString(R.string.timer_hours, value);
+            timers[i] = choice(hours, name, () -> selectTimer(value));
+        }
+        // "Never" is a whole word, so it gets more room than the hours.
+        ((LinearLayout.LayoutParams) timers[0].getLayoutParams()).weight = 1.6f;
+        timerLeft = ui.text("", 20, ui.ink);
+        ui.add(offCard, timerLeft, 10);
         ui.add(page, main, 0);
 
         LinearLayout help = ui.column();
@@ -430,6 +542,27 @@ public final class MainActivity extends Activity {
         bottom.topMargin = ui.dp(16);
         setup.setPadding(ui.dp(24), 0, ui.dp(24), 0);
         page.addView(setup, bottom);
+    }
+
+    private LinearLayout choiceRow(LinearLayout card) {
+        LinearLayout row = new LinearLayout(this);
+        ui.add(card, row, 8);
+        return row;
+    }
+
+    private Button choice(LinearLayout row, String text, Runnable action) {
+        Button button = ui.button(text, 18, false);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8));
+        button.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            action.run();
+        });
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, 1);
+        if (row.getChildCount() > 0) params.leftMargin = ui.dp(8);
+        row.addView(button, params);
+        return button;
     }
 
     private Button stepButton(String sign, int description, int change) {

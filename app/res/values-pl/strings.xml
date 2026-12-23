@@ -12,7 +12,20 @@
     <string name="is_off">Grzejnik jest wyłączony</string>
     <string name="is_heating">Teraz grzeje</string>
     <string name="is_warm">Jest wystarczająco ciepło. Zacznie grzać, gdy się ochłodzi.</string>
-    <string name="is_manual">Włączony przyciskiem na grzejniku. Naciśnij − lub +, żeby utrzymywał wybraną temperaturę.</string>
+    <string name="is_idle">Teraz nie grzeje</string>
+    <string name="is_fan">Sam nawiew, bez grzania</string>
+    <string name="target_note">Działa w trybie Auto. Naciśnij − lub +, aby wrócić do Auto.</string>
+    <string name="mode">Tryb</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_fan">Nawiew</string>
+    <string name="mode_low">Słaby</string>
+    <string name="mode_medium">Średni</string>
+    <string name="mode_high">Mocny</string>
+    <string name="timer">Wyłącz po</string>
+    <string name="timer_none">Nigdy</string>
+    <string name="timer_hours">%d h</string>
+    <string name="timer_left_hours">Wyłączy się za %1$d godz. %2$d min</string>
+    <string name="timer_left_minutes">Wyłączy się za %d min</string>
     <string name="sending">Wysyłam do grzejnika…</string>
     <string name="failed">Nie udało się. Spróbuj jeszcze raz.</string>
 

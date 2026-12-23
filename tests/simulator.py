@@ -21,7 +21,7 @@ from aiocoap import Message, CONTENT
 MODE = sys.argv[1] if len(sys.argv) > 1 else "normal"
 PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 5683
 st = {"D03102":1,"D0310A":3,"D0310C":66,"D03224":187,"D0310E":21,"D0320F":0,"D0313F":66,
-      "D01S05":"AC3420" if MODE=="purifier" else "CX3120","D01S12":"0.3.9","DeviceId":"abc","StatusType":"status","D03182":0}
+      "D01S05":"AC3420" if MODE=="purifier" else "CX3120","D01S12":"0.3.9","DeviceId":"abc","StatusType":"status","D03182":0,"D03110":0,"D03211":0}
 if MODE=="long": st["pad"]="x"*1500
 enc = EncryptionContext(); enc.set_client_key("00000010")
 rx = EncryptionContext(); last=[0]; writes=[]; dropped=[0]
@@ -53,6 +53,8 @@ class Control(R.Resource):
         last[0]=n
         d=json.loads(rx.decrypt(text))["state"]["desired"]
         assert d.pop("CommandType")=="app"; d.pop("DeviceId"); d.pop("EnduserId")
+        if "D03110" in d: st["D03211"]=max(d["D03110"]-1,0)*60
+        if d.get("D03102")==0: st["D03110"]=st["D03211"]=0
         print("WRITE",json.dumps(d),flush=True); st.update(d)
         st["D0313F"]=0 if st["D0310C"]==-127 else (-16 if st["D0310C"]==0 and st["D03224"]>=st["D0310E"]*10 else (65 if st["D0310C"]==0 else st["D0310C"]))
         asyncio.get_running_loop().call_later(0.1,status.push)
