@@ -46,12 +46,12 @@
     <string name="setup_text">Grzejnik trzeba raz połączyć z tym telefonem. Robi się to tylko jeden raz.</string>
     <string name="setup_button">Zacznij konfigurację</string>
 
-    <string name="s_intro">Zrób to raz, w domu, z dostępem do internetu:\n\n1. Utwórz sieć Wi-Fi 2,4 GHz o dokładnie takiej nazwie i haśle jak poniżej, na przykład jako sieć dla gości w routerze (WPA2).\n\n2. Włóż wtyczkę grzejnika do gniazdka i włącz go włącznikiem. Jeśli lampka Wi-Fi nie miga na pomarańczowo, przytrzymaj włącznik przez 3 sekundy, aż usłyszysz sygnał. Połącz telefon z tą siecią i sparuj grzejnik w aplikacji Philips Air+.\n\n3. Naciśnij tutaj Zapisz, a potem wyłącz tę sieć.\n\nOd tej pory ten telefon sam tworzy sieć, a grzejnik się z nią łączy.</string>
+    <string name="s_intro">Zrób to raz, w domu:\n\n1. Naciśnij przycisk poniżej. Ustaw w hotspocie 2,4 GHz i WPA2, wyłącz jego samoczynne wyłączanie i włącz go. Zostaw włączone dane komórkowe.\n\n2. Włóż wtyczkę grzejnika do gniazdka i włącz go włącznikiem. Jeśli lampka Wi-Fi nie miga na pomarańczowo, przytrzymaj włącznik przez 3 sekundy, aż usłyszysz sygnał.\n\n3. Na drugim telefonie sparuj grzejnik w aplikacji Philips Air+. Gdy zapyta o Wi-Fi, podaj nazwę i hasło hotspotu z tego telefonu.\n\n4. Wróć tutaj i naciśnij Zapisz.</string>
     <string name="s_name">Nazwa sieci</string>
     <string name="s_password">Hasło</string>
-    <string name="s_own">Aplikacja sama tworzy sieć (zalecane)</string>
-    <string name="s_own_note">Gdy wyłączone, trzeba samemu włączać hotspot w telefonie. Ustaw w nim tę samą nazwę i hasło, WPA2 oraz 2,4 GHz.</string>
-    <string name="s_unsupported">Na tym telefonie aplikacja nie może sama utworzyć sieci. Użyj hotspotu z tą samą nazwą i hasłem, WPA2 oraz 2,4 GHz.</string>
+    <string name="s_own">Zamiast tego sieć tworzy aplikacja</string>
+    <string name="s_own_note">Zostaw wyłączone, aby używać hotspotu telefonu. Sieć tworzona przez aplikację nie ma internetu, więc do parowania potrzebna jest inna sieć o tej samej nazwie i haśle.</string>
+    <string name="s_unsupported">Na tym telefonie aplikacja nie może sama utworzyć sieci, więc użyj hotspotu.</string>
     <string name="s_address">Adres grzejnika (tylko gdy sam się nie znajduje)</string>
     <string name="s_save">Zapisz</string>
     <string name="s_bad_name">Nazwa musi zaczynać się od DIRECT- i dwóch liter lub cyfr, na przykład DIRECT-GR-Heater, i mieć najwyżej 32 znaki.</string>

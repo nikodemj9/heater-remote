@@ -46,12 +46,12 @@
     <string name="setup_text">The heater must first be introduced to this phone. This is done only once.</string>
     <string name="setup_button">Start setup</string>
 
-    <string name="s_intro">Do this once, at home, with internet:\n\n1. Create a 2.4 GHz Wi-Fi network with exactly the name and password below, for example as a guest network on the router (WPA2).\n\n2. Plug in the heater and switch it on with its on/off button. If its Wi-Fi light does not blink orange, hold that button for 3 seconds until it beeps. Connect a phone to that network and pair the heater in the Philips Air+ app.\n\n3. Press Save here, then turn that network off.\n\nFrom then on this phone creates the network itself and the heater joins it.</string>
+    <string name="s_intro">Do this once, at home:\n\n1. Press the button below. Set the hotspot to 2.4 GHz and WPA2, stop it from turning off by itself, and switch it on. Keep mobile data on.\n\n2. Plug in the heater and switch it on with its on/off button. If its Wi-Fi light does not blink orange, hold that button for 3 seconds until it beeps.\n\n3. On a second phone, pair the heater in the Philips Air+ app. When it asks for Wi-Fi, give it this phone\'s hotspot name and password.\n\n4. Come back here and press Save.</string>
     <string name="s_name">Network name</string>
     <string name="s_password">Password</string>
-    <string name="s_own">This app creates the network (recommended)</string>
-    <string name="s_own_note">When off, turn on the phone\'s hotspot yourself. Give it the same name and password, WPA2 and 2.4 GHz.</string>
-    <string name="s_unsupported">This phone cannot create the network from an app. Use the phone\'s hotspot with the same name and password, WPA2 and 2.4 GHz.</string>
+    <string name="s_own">The app creates the network instead</string>
+    <string name="s_own_note">Leave this off to use the phone\'s hotspot. The app\'s own network has no internet, so for pairing another network with the same name and password is needed.</string>
+    <string name="s_unsupported">This phone cannot create the network from an app, so use its hotspot.</string>
     <string name="s_address">Heater address (only if it is not found by itself)</string>
     <string name="s_save">Save</string>
     <string name="s_bad_name">The name must start with DIRECT- and two letters or digits, for example DIRECT-GR-Heater, and have at most 32 characters.</string>

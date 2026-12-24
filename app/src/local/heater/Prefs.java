@@ -24,7 +24,7 @@ final class Prefs {
     }
 
     boolean own() {
-        return store.getBoolean("own", true);
+        return store.getBoolean("own", false);
     }
 
     /** Android requires names of app-made networks to start with DIRECT- and two characters. */

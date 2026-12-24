@@ -1,7 +1,7 @@
 # Setting up Heater Remote (once, at home)
 
-The phone needs Android 10 or newer for the simple way
-(the app creates the network), or Android 8 or newer with the phone's own hotspot.
+The phone that will control the heater runs its own Wi-Fi hotspot, during setup and afterwards.
+It needs Android 8 or newer. A second phone with the Philips **Air+** app pairs the heater.
 
 The app follows the phone's language. On a Polish phone it is called Grzejnik, and the Polish
 button names are given in brackets below.
@@ -12,19 +12,19 @@ Copy `HeaterRemote.apk` to the phone and open it. Android will ask you to allow 
 from that source, and may warn that the developer is unknown. That is expected: the app
 is not from the Play Store.
 
-## 2. Create a temporary network at home
+## 2. Turn on the hotspot
 
-Open the app and press **Start setup** (Zacznij konfigurację). It shows a network name
-(`DIRECT-GR-Heater`) and a password. Create a WiFi network with **exactly** that name
-and password, WPA2, 2.4 GHz, with internet. Any of these will do:
+Open the app, press **Start setup** (Zacznij konfigurację), then **Open hotspot settings**
+(Otwórz ustawienia hotspotu). Android does not let an app switch the hotspot on itself, so
+switch it on there. Set:
 
-- a guest network on your router
-- Mobile hotspot in Windows
-- the hotspot of another phone
+- 2.4 GHz (on some phones this is called "extend compatibility") and WPA2
+- turning off automatically: **off**, or the hotspot stops when nothing uses it
+- mobile data: on, so that the heater has internet while it is paired
 
-This network is needed only now.
+Note the hotspot's name and password.
 
-## 3. Introduce the heater to it
+## 3. Pair the heater with a second phone
 
 Plug the heater in and **press its on/off button** to switch it on. The first time, its
 WiFi light blinks orange. If it does not, for example because the heater was already paired
@@ -32,38 +32,34 @@ with your home WiFi, **hold the on/off button for 3 seconds** until it beeps and
 blinks orange. These steps are from the
 [Philips manual](https://dam.versuni.com/m/3f6d71ab767e60ef/original/CC_2024_-CX3120_UM_EU.pdf).
 
-Then connect a phone to the temporary network and pair the heater in the Philips **Air+**
-app. The heater's WiFi light should end up steady white.
+Then pair the heater in the **Air+** app on the second phone. When it asks for WiFi, give it the
+name and password of the first phone's hotspot. The heater's WiFi light should end up steady white.
 
-## 4. Switch to the app's own network
+## 4. Check the app
 
-1. Press **Save** (Zapisz) in Heater Remote.
-2. Turn the temporary network off.
-3. Open Heater Remote and allow the permission it asks for.
-4. Unplug the heater, plug it back in, press its on/off button and wait one to two minutes.
-
-The room temperature should appear. **This is the test that matters**: it shows that your
-heater joins the phone's network and that its firmware allows local control.
+Back on the first phone, press **Save** (Zapisz). The room temperature should appear within a
+minute or two. **This is the test that matters**: it shows that your heater joins the hotspot
+and that its firmware allows local control.
 
 ## 5. Rehearse without internet
 
-Turn on airplane mode, then turn WiFi back on, and try the app again. If it works now,
+Turn mobile data off, leave the hotspot on, and try the app again. If it works now,
 it will work in the place without internet.
 
 ## If the heater does not appear
 
-Open **Setup** (Konfiguracja) at the bottom and look at **Connection details** (Szczegóły połączenia):
+Check that the hotspot is on, then open **Setup** (Konfiguracja) at the bottom and look at
+**Connection details** (Szczegóły połączenia). **Phone addresses** should not be empty. If the
+heater is paired and still does not appear, unplug it, plug it back in and press its on/off
+button. A VPN on the phone can also block the connection. **Copy details** (Kopiuj szczegóły)
+copies this information so you can send it to someone.
 
-- **Own network: ON (0 joined)**: the heater has not joined. Check the name and password
-  letter by letter. If they are right, turn off **This app creates the network**
-  (Aplikacja sama tworzy sieć) and use the
-  phone's hotspot with the same name and password, WPA2 and 2.4 GHz.
-- **Own network: ON (1 joined)** but no temperature: the heater joined and does not
-  answer. Its firmware may block local control.
-- **Own network: FAILED**: this phone refuses to create the network. Use the hotspot.
+## If the hotspot cannot be used
 
-A VPN on the phone can also block the connection. **Copy details** (Kopiuj szczegóły) copies this
-information so you can send it to someone.
+The app can create a network itself instead (Android 10+): turn on **The app creates the
+network instead** (Zamiast tego sieć tworzy aplikacja) in Setup. That network has no internet,
+so first pair the heater to another network that has internet and uses the same name and
+password, then turn that other network off.
 
 ## Good to know
 

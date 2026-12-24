@@ -6,6 +6,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -30,10 +31,11 @@ public final class SettingsActivity extends Activity {
         ui.add(page, ui.text(getString(R.string.settings), 28, ui.ink), 4);
         ui.add(page, ui.text(getString(R.string.s_intro), 17, ui.ink), 12);
 
-        LinearLayout card = ui.card(page);
-        name = field(card, R.string.s_name, prefs.name());
-        password = field(card, R.string.s_password, prefs.password());
+        Button hotspot = ui.button(getString(R.string.hotspot_button), 20, false);
+        hotspot.setOnClickListener(v -> ui.openHotspot());
+        ui.add(page, hotspot, 16);
 
+        LinearLayout card = ui.card(page);
         boolean supported = OwnNetwork.supported(this);
         own = new Switch(this);
         own.setText(R.string.s_own);
@@ -42,8 +44,16 @@ public final class SettingsActivity extends Activity {
         own.setMinHeight(ui.dp(48));
         own.setChecked(supported && prefs.own());
         own.setEnabled(supported);
-        ui.add(card, own, 16);
+        ui.add(card, own, 0);
         ui.add(card, ui.text(getString(supported ? R.string.s_own_note : R.string.s_unsupported), 15, ui.dim), 4);
+
+        // Only the app's own network needs a name and password here.
+        LinearLayout network = ui.column();
+        name = field(network, R.string.s_name, prefs.name());
+        password = field(network, R.string.s_password, prefs.password());
+        ui.add(card, network, 16);
+        network.setVisibility(own.isChecked() ? View.VISIBLE : View.GONE);
+        own.setOnCheckedChangeListener((v, on) -> network.setVisibility(on ? View.VISIBLE : View.GONE));
         address = field(card, R.string.s_address, prefs.address());
 
         Button save = ui.button(getString(R.string.s_save), 20, true);
@@ -65,7 +75,7 @@ public final class SettingsActivity extends Activity {
         TextView title = ui.text(getString(label), 15, ui.dim);
         ui.add(parent, title, parent.getChildCount() == 0 ? 0 : 16);
         EditText field = new EditText(this);
-        field.setId(android.view.View.generateViewId());
+        field.setId(View.generateViewId());
         title.setLabelFor(field.getId());
         field.setText(value);
         field.setTextSize(20);
@@ -82,14 +92,16 @@ public final class SettingsActivity extends Activity {
         String n = name.getText().toString().trim();
         String p = password.getText().toString().trim();
         String a = address.getText().toString().trim();
-        if (own.isChecked() && !n.matches("DIRECT-[A-Za-z0-9]{2}[ -~]*") || n.isEmpty() || n.length() > 32) {
+        boolean app = own.isChecked();
+        if (app && (!n.matches("DIRECT-[A-Za-z0-9]{2}[ -~]*") || n.length() > 32)) {
             problem(name, R.string.s_bad_name);
-        } else if (!p.matches("[A-Za-z0-9]{8,63}")) {
+        } else if (app && !p.matches("[A-Za-z0-9]{8,63}")) {
             problem(password, R.string.s_bad_password);
         } else if (!a.isEmpty() && !a.matches("(\\d{1,3}\\.){3}\\d{1,3}")) {
             problem(address, R.string.s_bad_address);
         } else {
-            prefs.save(n, p, own.isChecked(), a);
+            // Hidden fields may hold a half-typed edit, so keep what was saved before.
+            prefs.save(app ? n : prefs.name(), app ? p : prefs.password(), app, a);
             finish();
         }
     }
