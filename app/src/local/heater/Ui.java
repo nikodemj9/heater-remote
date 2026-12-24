@@ -1,12 +1,15 @@
 package local.heater;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
+import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -31,6 +34,23 @@ final class Ui {
         line = activity.getColor(R.color.line);
         hot = activity.getColor(R.color.hot);
         onHot = activity.getColor(R.color.on_hot);
+    }
+
+    boolean open(Intent intent) {
+        try {
+            activity.startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException | SecurityException e) {
+            return false;
+        }
+    }
+
+    /** Android lets only the system switch the hotspot on, so the app opens its page. */
+    void openHotspot() {
+        // There is no official shortcut to this page, but almost every phone has this one.
+        Intent direct = new Intent("android.settings.TETHER_SETTINGS");
+        Intent classic = new Intent().setClassName("com.android.settings", "com.android.settings.TetherSettings");
+        if (!open(direct) && !open(classic)) open(new Intent(Settings.ACTION_WIRELESS_SETTINGS));
     }
 
     int dp(float value) {

@@ -395,7 +395,7 @@ public final class MainActivity extends Activity {
                     this::askPermission);
         } else if (searched && (own ? network.status() == OwnNetwork.Status.FAILED
                 : Heater.localAddresses().isEmpty())) {
-            guide(R.string.hotspot_title, R.string.hotspot_text, R.string.hotspot_button, this::openHotspot);
+            guide(R.string.hotspot_title, R.string.hotspot_text, R.string.hotspot_button, ui::openHotspot);
         } else {
             waiting = true;
             boolean late = SystemClock.elapsedRealtime() - searchingSince > LONG_SEARCH;
@@ -436,20 +436,8 @@ public final class MainActivity extends Activity {
         open(new Intent(Build.VERSION.SDK_INT >= 29 ? Settings.Panel.ACTION_WIFI : Settings.ACTION_WIFI_SETTINGS));
     }
 
-    private void openHotspot() {
-        // There is no official shortcut to this page, but almost every phone has this one.
-        Intent direct = new Intent("android.settings.TETHER_SETTINGS");
-        Intent classic = new Intent().setClassName("com.android.settings", "com.android.settings.TetherSettings");
-        if (!open(direct) && !open(classic)) open(new Intent(Settings.ACTION_WIRELESS_SETTINGS));
-    }
-
     private boolean open(Intent intent) {
-        try {
-            startActivity(intent);
-            return true;
-        } catch (ActivityNotFoundException | SecurityException e) {
-            return false;
-        }
+        return ui.open(intent);
     }
 
     private void build() {

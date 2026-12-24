@@ -12,7 +12,7 @@ Taken on an emulator with the simulated heater.
 | Path | What it is |
 | --- | --- |
 | `app/` | Android app source (plain Java, no libraries) and its build script |
-| `HeaterRemote.apk` | The built and signed app, version 1.1 |
+| `HeaterRemote.apk` | The built and signed app, version 1.1 (before the hotspot setup page) |
 | `SETUP.md` | One-time setup at home |
 | `screenshots/` | The pictures above |
 | `heater.py` | Earlier controller for a computer or Termux; `--check` tests a heater |
@@ -22,10 +22,9 @@ Taken on an emulator with the simulated heater.
 
 - The heater speaks encrypted CoAP on UDP port 5683. `Protocol.java` has the message format,
   `Heater.java` finds the heater and keeps the connection.
-- `OwnNetwork.java` creates a WiFi Direct group with a fixed name and password (Android 10+).
-  The heater is paired once, through Philips Air+, with a temporary network of the same name
-  and password, and then joins the phone's network by itself. The fallback is the phone's
-  normal hotspot with that name and password.
+- The heater joins the phone's own hotspot. It is paired once, through Philips Air+ on a second
+  phone. `OwnNetwork.java` is the opt-in alternative: the app creates a WiFi Direct group with a
+  fixed name and password (Android 10+).
 - `MainActivity.java` is the daily screen, `SettingsActivity.java` the one-time setup.
 - Texts are in `app/res/values` (English) and `app/res/values-pl` (Polish). The app follows the
   phone's language; on a Polish phone it is called Grzejnik.
@@ -48,14 +47,18 @@ be installed over the existing one. Build release versions where the original ke
 
 ## Status
 
-Tested on an Android 16 emulator with the simulated heater, including creating the WiFi
-Direct network. Installs and starts on an Android 17 phone.
+Version 1.1 was tested on an Android 16 emulator with the simulated heater, including creating the WiFi
+Direct network, and installs and starts on an Android 17 phone. The hotspot setup page was checked
+on an Android 11 emulator.
 
 Not tested yet:
 
 - a real CX3120: whether its firmware allows local control
 - whether the heater joins the WiFi Direct network
 - creating the network on a real phone
+- whether Air+ pairs the heater to a phone hotspot
+
+`HeaterRemote.apk` does not yet contain the hotspot setup page; build it to get that.
 
 ## Credits
 
