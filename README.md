@@ -12,7 +12,7 @@ Taken on an emulator with the simulated heater.
 | Path | What it is |
 | --- | --- |
 | `app/` | Android app source (plain Java, no libraries) and its build script |
-| `HeaterRemote.apk` | The built and signed app, version 1.1 (before the hotspot setup page) |
+| `HeaterRemote.apk` | The built and signed app, version 1.2 |
 | `SETUP.md` | One-time setup at home |
 | `screenshots/` | The pictures above |
 | `heater.py` | Earlier controller for a computer or Termux; `--check` tests a heater |
@@ -52,8 +52,6 @@ worked from this app.
 
 Version 1.1 was also tested on an Android 16 emulator with the simulated heater, and installs and
 starts on an Android 17 phone. The hotspot setup page was checked on an Android 11 emulator.
-
-`HeaterRemote.apk` does not yet contain the hotspot setup page; build it to get that.
 
 ## Credits
 
