@@ -47,16 +47,15 @@ be installed over the existing one. Build release versions where the original ke
 
 ## Status
 
-Version 1.1 was tested on an Android 16 emulator with the simulated heater, including creating the WiFi
-Direct network, and installs and starts on an Android 17 phone. The hotspot setup page was checked
-on an Android 11 emulator.
+Tested on a real phone and heater using the phone's own hotspot, opened as the setup page
+describes: the heater was paired with the Philips Air+ app on a second phone, and afterwards it
+worked from this app.
 
-Not tested yet:
+Version 1.1 was also tested on an Android 16 emulator with the simulated heater, and installs and
+starts on an Android 17 phone. The hotspot setup page was checked on an Android 11 emulator.
 
-- a real CX3120: whether its firmware allows local control
-- whether the heater joins the WiFi Direct network
-- creating the network on a real phone
-- whether Air+ pairs the heater to a phone hotspot
+The optional alternative, where the app creates a WiFi Direct network itself, has not been tested
+with a real phone or heater. It was only tried on the emulator.
 
 `HeaterRemote.apk` does not yet contain the hotspot setup page; build it to get that.
 
@@ -66,3 +65,7 @@ The protocol and field meanings come from
 [philips-airctrl](https://github.com/tinkerologie/philips-airctrl) and
 [ha-philips-airpurifier](https://github.com/tinkerologie/ha-philips-airpurifier) (Apache-2.0),
 and [philips-heater-coap](https://github.com/mrverrall/philips-heater-coap) (MIT).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
