@@ -67,3 +67,7 @@ The protocol and field meanings come from
 [philips-airctrl](https://github.com/tinkerologie/philips-airctrl) and
 [ha-philips-airpurifier](https://github.com/tinkerologie/ha-philips-airpurifier) (Apache-2.0),
 and [philips-heater-coap](https://github.com/mrverrall/philips-heater-coap) (MIT).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
