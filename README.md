@@ -23,8 +23,7 @@ Taken on an emulator with the simulated heater.
 - The heater speaks encrypted CoAP on UDP port 5683. `Protocol.java` has the message format,
   `Heater.java` finds the heater and keeps the connection.
 - The heater joins the phone's own hotspot. It is paired once, through Philips Air+ on a second
-  phone. `OwnNetwork.java` is the opt-in alternative: the app creates a WiFi Direct group with a
-  fixed name and password (Android 10+).
+  phone.
 - `MainActivity.java` is the daily screen, `SettingsActivity.java` the one-time setup.
 - Texts are in `app/res/values` (English) and `app/res/values-pl` (Polish). The app follows the
   phone's language; on a Polish phone it is called Grzejnik.
@@ -53,9 +52,6 @@ worked from this app.
 
 Version 1.1 was also tested on an Android 16 emulator with the simulated heater, and installs and
 starts on an Android 17 phone. The hotspot setup page was checked on an Android 11 emulator.
-
-The optional alternative, where the app creates a WiFi Direct network itself, has not been tested
-with a real phone or heater. It was only tried on the emulator.
 
 `HeaterRemote.apk` does not yet contain the hotspot setup page; build it to get that.
 
