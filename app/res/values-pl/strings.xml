@@ -33,12 +33,6 @@
     <string name="search_text">1. Włóż wtyczkę grzejnika do gniazdka w ścianie.\n\n2. Jeśli grzejnik jest wyłączony, naciśnij raz jego włącznik.\n\n3. Poczekaj około minuty.</string>
     <string name="long_title">Grzejnik nie odpowiada</string>
     <string name="long_text">1. Wyjmij wtyczkę grzejnika z gniazdka.\n\n2. Policz do dziesięciu.\n\n3. Włóż wtyczkę z powrotem.\n\n4. Naciśnij raz włącznik na grzejniku i poczekaj około minuty.</string>
-    <string name="wifi_title">Wi-Fi w telefonie jest wyłączone</string>
-    <string name="wifi_text">Telefon łączy się z grzejnikiem przez Wi-Fi. Internet nie jest potrzebny.</string>
-    <string name="wifi_button">Włącz Wi-Fi</string>
-    <string name="permission_title">Potrzebna jest zgoda</string>
-    <string name="permission_text">Naciśnij przycisk poniżej, a potem wybierz Zezwól. Aplikacja używa tej zgody tylko do połączenia z grzejnikiem.</string>
-    <string name="permission_button">Dalej</string>
     <string name="hotspot_title">Włącz hotspot</string>
     <string name="hotspot_text">1. Naciśnij przycisk poniżej.\n\n2. Włącz hotspot Wi-Fi.\n\n3. Wróć do tej aplikacji.</string>
     <string name="hotspot_button">Otwórz ustawienia hotspotu</string>
@@ -47,15 +41,8 @@
     <string name="setup_button">Zacznij konfigurację</string>
 
     <string name="s_intro">Zrób to raz, w domu:\n\n1. Naciśnij przycisk poniżej. Ustaw w hotspocie 2,4 GHz i WPA2, wyłącz jego samoczynne wyłączanie i włącz go. Zostaw włączone dane komórkowe.\n\n2. Włóż wtyczkę grzejnika do gniazdka i włącz go włącznikiem. Jeśli lampka Wi-Fi nie miga na pomarańczowo, przytrzymaj włącznik przez 3 sekundy, aż usłyszysz sygnał.\n\n3. Na drugim telefonie sparuj grzejnik w aplikacji Philips Air+. Gdy zapyta o Wi-Fi, podaj nazwę i hasło hotspotu z tego telefonu.\n\n4. Wróć tutaj i naciśnij Zapisz.</string>
-    <string name="s_name">Nazwa sieci</string>
-    <string name="s_password">Hasło</string>
-    <string name="s_own">Zamiast tego sieć tworzy aplikacja</string>
-    <string name="s_own_note">Zostaw wyłączone, aby używać hotspotu telefonu. Sieć tworzona przez aplikację nie ma internetu, więc do parowania potrzebna jest inna sieć o tej samej nazwie i haśle.</string>
-    <string name="s_unsupported">Na tym telefonie aplikacja nie może sama utworzyć sieci, więc użyj hotspotu.</string>
     <string name="s_address">Adres grzejnika (tylko gdy sam się nie znajduje)</string>
     <string name="s_save">Zapisz</string>
-    <string name="s_bad_name">Nazwa musi zaczynać się od DIRECT- i dwóch liter lub cyfr, na przykład DIRECT-GR-Heater, i mieć najwyżej 32 znaki.</string>
-    <string name="s_bad_password">Hasło musi mieć od 8 do 63 liter lub cyfr.</string>
     <string name="s_bad_address">Adres musi wyglądać tak: 192.168.1.20.</string>
     <string name="s_diagnostics">Szczegóły połączenia</string>
     <string name="s_copy">Kopiuj szczegóły</string>

@@ -54,13 +54,6 @@ heater is paired and still does not appear, unplug it, plug it back in and press
 button. A VPN on the phone can also block the connection. **Copy details** (Kopiuj szczegóły)
 copies this information so you can send it to someone.
 
-## If the hotspot cannot be used
-
-The app can create a network itself instead (Android 10+): turn on **The app creates the
-network instead** (Zamiast tego sieć tworzy aplikacja) in Setup. That network has no internet,
-so first pair the heater to another network that has internet and uses the same name and
-password, then turn that other network off.
-
 ## Good to know
 
 - The heater keeps the set temperature by itself. The phone can leave.
