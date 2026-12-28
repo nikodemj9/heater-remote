@@ -12,7 +12,7 @@ Taken on an emulator with the simulated heater.
 | Path | What it is |
 | --- | --- |
 | `app/` | Android app source (plain Java, no libraries) and its build script |
-| `HeaterRemote.apk` | The built and signed app, version 1.1 (before the hotspot setup page) |
+| `HeaterRemote.apk` | The built and signed app, version 1.2 |
 | `SETUP.md` | One-time setup at home |
 | `screenshots/` | The pictures above |
 | `heater.py` | Earlier controller for a computer or Termux; `--check` tests a heater |
@@ -23,8 +23,7 @@ Taken on an emulator with the simulated heater.
 - The heater speaks encrypted CoAP on UDP port 5683. `Protocol.java` has the message format,
   `Heater.java` finds the heater and keeps the connection.
 - The heater joins the phone's own hotspot. It is paired once, through Philips Air+ on a second
-  phone. `OwnNetwork.java` is the opt-in alternative: the app creates a WiFi Direct group with a
-  fixed name and password (Android 10+).
+  phone.
 - `MainActivity.java` is the daily screen, `SettingsActivity.java` the one-time setup.
 - Texts are in `app/res/values` (English) and `app/res/values-pl` (Polish). The app follows the
   phone's language; on a Polish phone it is called Grzejnik.
@@ -47,18 +46,12 @@ be installed over the existing one. Build release versions where the original ke
 
 ## Status
 
-Version 1.1 was tested on an Android 16 emulator with the simulated heater, including creating the WiFi
-Direct network, and installs and starts on an Android 17 phone. The hotspot setup page was checked
-on an Android 11 emulator.
+Tested on a real phone and heater using the phone's own hotspot, opened as the setup page
+describes: the heater was paired with the Philips Air+ app on a second phone, and afterwards it
+worked from this app.
 
-Not tested yet:
-
-- a real CX3120: whether its firmware allows local control
-- whether the heater joins the WiFi Direct network
-- creating the network on a real phone
-- whether Air+ pairs the heater to a phone hotspot
-
-`HeaterRemote.apk` does not yet contain the hotspot setup page; build it to get that.
+Version 1.1 was also tested on an Android 16 emulator with the simulated heater, and installs and
+starts on an Android 17 phone. The hotspot setup page was checked on an Android 11 emulator.
 
 ## Credits
 
@@ -66,3 +59,7 @@ The protocol and field meanings come from
 [philips-airctrl](https://github.com/tinkerologie/philips-airctrl) and
 [ha-philips-airpurifier](https://github.com/tinkerologie/ha-philips-airpurifier) (Apache-2.0),
 and [philips-heater-coap](https://github.com/mrverrall/philips-heater-coap) (MIT).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

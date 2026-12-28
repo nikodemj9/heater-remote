@@ -452,7 +452,7 @@ final class Heater implements Runnable {
 
     // ------------------------------------------------------------------ finding the heater
 
-    /** This phone's own addresses on WiFi, hotspot and WiFi Direct networks. */
+    /** This phone's own addresses on WiFi and hotspot networks. */
     static List<String> localAddresses() {
         List<String> found = new ArrayList<>();
         try {

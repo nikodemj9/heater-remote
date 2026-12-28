@@ -33,12 +33,6 @@
     <string name="search_text">1. Plug the heater into the wall socket.\n\n2. If the heater is off, press its on/off button once.\n\n3. Wait about a minute.</string>
     <string name="long_title">The heater is not answering</string>
     <string name="long_text">1. Pull the heater\'s plug out of the socket.\n\n2. Count to ten.\n\n3. Plug it back in.\n\n4. Press the on/off button on the heater once and wait about a minute.</string>
-    <string name="wifi_title">Wi-Fi is off on this phone</string>
-    <string name="wifi_text">The phone uses Wi-Fi to talk to the heater. Internet is not needed.</string>
-    <string name="wifi_button">Turn on Wi-Fi</string>
-    <string name="permission_title">The app needs your permission</string>
-    <string name="permission_text">Press the button below, then choose Allow. The app uses this only to connect to the heater.</string>
-    <string name="permission_button">Continue</string>
     <string name="hotspot_title">Turn on the hotspot</string>
     <string name="hotspot_text">1. Press the button below.\n\n2. Turn on the Wi-Fi hotspot.\n\n3. Come back to this app.</string>
     <string name="hotspot_button">Open hotspot settings</string>
@@ -47,15 +41,8 @@
     <string name="setup_button">Start setup</string>
 
     <string name="s_intro">Do this once, at home:\n\n1. Press the button below. Set the hotspot to 2.4 GHz and WPA2, stop it from turning off by itself, and switch it on. Keep mobile data on.\n\n2. Plug in the heater and switch it on with its on/off button. If its Wi-Fi light does not blink orange, hold that button for 3 seconds until it beeps.\n\n3. On a second phone, pair the heater in the Philips Air+ app. When it asks for Wi-Fi, give it this phone\'s hotspot name and password.\n\n4. Come back here and press Save.</string>
-    <string name="s_name">Network name</string>
-    <string name="s_password">Password</string>
-    <string name="s_own">The app creates the network instead</string>
-    <string name="s_own_note">Leave this off to use the phone\'s hotspot. The app\'s own network has no internet, so for pairing another network with the same name and password is needed.</string>
-    <string name="s_unsupported">This phone cannot create the network from an app, so use its hotspot.</string>
     <string name="s_address">Heater address (only if it is not found by itself)</string>
     <string name="s_save">Save</string>
-    <string name="s_bad_name">The name must start with DIRECT- and two letters or digits, for example DIRECT-GR-Heater, and have at most 32 characters.</string>
-    <string name="s_bad_password">The password must have 8 to 63 letters or digits.</string>
     <string name="s_bad_address">The address must look like 192.168.1.20.</string>
     <string name="s_diagnostics">Connection details</string>
     <string name="s_copy">Copy details</string>

@@ -2,11 +2,7 @@ package local.heater;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
-import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -44,12 +40,11 @@ public final class MainActivity extends Activity {
 
     private Ui ui;
     private Prefs prefs;
-    private OwnNetwork network;
     private Heater heater;
     private String heaterConfig;
     private Heater.State state = new Heater.State();
-    private boolean visible, searched, permissionAsked, askedByButton, failed;
-    private long searchingSince, askedAt;
+    private boolean visible, searched, failed;
+    private long searchingSince;
     private int session;
     private Integer wantedTarget, wantedMode, wantedTimer;
     private Boolean wantedOn;
@@ -68,7 +63,6 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = new Prefs(this);
-        network = new OwnNetwork(getApplicationContext(), this::render);
         build();
     }
 
@@ -128,7 +122,6 @@ public final class MainActivity extends Activity {
             public void notFound() {
                 post(() -> {
                     searched = true;
-                    ensureNetwork();
                     render();
                 });
             }
@@ -145,47 +138,6 @@ public final class MainActivity extends Activity {
     private void stopHeater() {
         if (heater != null) heater.stop();
         heater = null;
-        network.stop();
-    }
-
-    /** The heater is on none of the phone's networks, so create the one it knows. */
-    private void ensureNetwork() {
-        if (!usesOwnNetwork() || !visible || !wifiOn()) return;
-        network.check();
-        if (network.status() == OwnNetwork.Status.ON || network.status() == OwnNetwork.Status.STARTING) return;
-        if (OwnNetwork.permitted(this)) {
-            network.start(prefs.name(), prefs.password());
-        } else if (!permissionAsked) {
-            askPermission();
-        }
-    }
-
-    private boolean usesOwnNetwork() {
-        return prefs.ready() && prefs.own() && OwnNetwork.supported(this);
-    }
-
-    private boolean wifiOn() {
-        WifiManager wifi = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        return wifi != null && wifi.isWifiEnabled();
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int code, String[] names, int[] results) {
-        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
-            ensureNetwork();
-        } else if (askedByButton && SystemClock.elapsedRealtime() - askedAt < 700) {
-            // Android refused without showing the question, so only the settings page is left.
-            open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.fromParts("package", getPackageName(), null)));
-        }
-        render();
-    }
-
-    private void askPermission() {
-        askedByButton = permissionAsked;  // the first time, the app asks by itself
-        permissionAsked = true;
-        askedAt = SystemClock.elapsedRealtime();
-        requestPermissions(OwnNetwork.permissions(), 1);
     }
 
     // ------------------------------------------------------------------ commands
@@ -384,17 +336,10 @@ public final class MainActivity extends Activity {
     }
 
     private void renderGuide() {
-        boolean own = usesOwnNetwork();
         boolean waiting = false;
         if (!prefs.ready()) {
             guide(R.string.setup_title, R.string.setup_text, R.string.setup_button, this::openSetup);
-        } else if (own && !wifiOn()) {
-            guide(R.string.wifi_title, R.string.wifi_text, R.string.wifi_button, this::openWifi);
-        } else if (own && searched && !OwnNetwork.permitted(this)) {
-            guide(R.string.permission_title, R.string.permission_text, R.string.permission_button,
-                    this::askPermission);
-        } else if (searched && (own ? network.status() == OwnNetwork.Status.FAILED
-                : Heater.localAddresses().isEmpty())) {
+        } else if (searched && Heater.localAddresses().isEmpty()) {
             guide(R.string.hotspot_title, R.string.hotspot_text, R.string.hotspot_button, ui::openHotspot);
         } else {
             waiting = true;
@@ -423,21 +368,12 @@ public final class MainActivity extends Activity {
         diagnostics = "App 1.1, Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL
                 + "\nHeater: " + (state.connected ? "connected" : "not connected") + " " + state.host
                 + "\nModel: " + state.model + ", firmware " + state.firmware
-                + "\nOwn network: " + (usesOwnNetwork() ? network.detail() : "not used")
                 + "\nPhone addresses: " + Heater.localAddresses()
                 + "\nLast problem: " + (state.detail.isEmpty() ? "none" : state.detail);
     }
 
     private void openSetup() {
         startActivity(new Intent(this, SettingsActivity.class));
-    }
-
-    private void openWifi() {
-        open(new Intent(Build.VERSION.SDK_INT >= 29 ? Settings.Panel.ACTION_WIFI : Settings.ACTION_WIFI_SETTINGS));
-    }
-
-    private boolean open(Intent intent) {
-        return ui.open(intent);
     }
 
     private void build() {
