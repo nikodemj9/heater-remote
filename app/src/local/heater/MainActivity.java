@@ -392,16 +392,18 @@ public final class MainActivity extends Activity {
 
         LinearLayout targetCard = ui.card(main);
         targetCard.addView(ui.text(getString(R.string.target), 20, ui.dim));
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        lower = stepButton("−", R.string.lower, -1);
-        raise = stepButton("+", R.string.raise, 1);
+        // The number has its own line: beside the buttons it gets cut off on a narrow or enlarged screen.
         target = ui.figure(64);
         target.setGravity(Gravity.CENTER);
         target.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        row.addView(lower, new LinearLayout.LayoutParams(ui.dp(88), ui.dp(88)));
-        row.addView(target, new LinearLayout.LayoutParams(0, -2, 1));
-        row.addView(raise, new LinearLayout.LayoutParams(ui.dp(88), ui.dp(88)));
+        ui.add(targetCard, target, 8);
+        LinearLayout row = new LinearLayout(this);
+        lower = stepButton("−", R.string.lower, -1);
+        raise = stepButton("+", R.string.raise, 1);
+        row.addView(lower, new LinearLayout.LayoutParams(0, ui.dp(80), 1));
+        LinearLayout.LayoutParams right = new LinearLayout.LayoutParams(0, ui.dp(80), 1);
+        right.leftMargin = ui.dp(12);
+        row.addView(raise, right);
         ui.add(targetCard, row, 10);
         targetNote = ui.text(getString(R.string.target_note), 17, ui.dim);
         ui.add(targetCard, targetNote, 8);

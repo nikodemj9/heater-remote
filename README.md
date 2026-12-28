@@ -12,7 +12,7 @@ Taken on an emulator with the simulated heater.
 | Path | What it is |
 | --- | --- |
 | `app/` | Android app source (plain Java, no libraries) and its build script |
-| `HeaterRemote.apk` | The built and signed app, version 1.2 |
+| `HeaterRemote.apk` | The built and signed app, version 1.3 |
 | `SETUP.md` | One-time setup at home |
 | `screenshots/` | The pictures above |
 | `heater.py` | Earlier controller for a computer or Termux; `--check` tests a heater |
