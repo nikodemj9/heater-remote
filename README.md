@@ -47,17 +47,15 @@ be installed over the existing one. Build release versions where the original ke
 
 ## Status
 
-Tested on a real phone and heater: the heater was paired with the Philips Air+ app on a second
-phone, and afterwards it worked from this app.
+Tested on a real phone and heater using the phone's own hotspot, opened as the setup page
+describes: the heater was paired with the Philips Air+ app on a second phone, and afterwards it
+worked from this app.
 
-Version 1.1 was also tested on an Android 16 emulator with the simulated heater, including creating
-the WiFi Direct network, and installs and starts on an Android 17 phone. The hotspot setup page was
-checked on an Android 11 emulator.
+Version 1.1 was also tested on an Android 16 emulator with the simulated heater, and installs and
+starts on an Android 17 phone. The hotspot setup page was checked on an Android 11 emulator.
 
-Not confirmed on real hardware:
-
-- whether the heater joins the WiFi Direct network
-- creating that network on a real phone
+The optional alternative, where the app creates a WiFi Direct network itself, has not been tested
+with a real phone or heater. It was only tried on the emulator.
 
 `HeaterRemote.apk` does not yet contain the hotspot setup page; build it to get that.
 
